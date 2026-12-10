@@ -3,8 +3,7 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
 
-MIN_RATING = 1
-MAX_RATING = 5
+from src.review.constants import MAX_RATING, MIN_RATING
 
 
 class Review(BaseModel):
@@ -38,4 +37,33 @@ class Review(BaseModel):
             text=text.strip(),
             created_at=created_at or datetime.now(timezone.utc),
             idempotency_key=idempotency_key,
+        )
+
+
+class ReviewCreate(BaseModel):
+    doctor_id: UUID
+    author_name: str = Field(min_length=1, max_length=30)
+    rating: int = Field(ge=MIN_RATING, le=MAX_RATING)
+    text: str = Field(min_length=1)
+
+
+class ReviewResponse(BaseModel):
+    id: UUID
+    doctor_id: UUID
+    author_name: str
+    rating: int
+    text: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+    @classmethod
+    def from_review(cls, review: Review) -> "ReviewResponse":
+        return cls(
+            id=review.id,
+            doctor_id=review.doctor_id,
+            author_name=review.author_name,
+            rating=review.rating,
+            text=review.text,
+            created_at=review.created_at,
         )

@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 from src.config import Settings
-from src.review.db.models import Base
+from src.review.models import Base
 
 config = context.config
 

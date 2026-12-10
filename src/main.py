@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
-from src.review.api import router
+from src.review.router import router
 
 
 def create_app() -> FastAPI:
